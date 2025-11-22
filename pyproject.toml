@@ -6,7 +6,7 @@ authors = [
     {name = "Nadia Bebeshina",email = "nadia@meetdeal.fr"}
 ]
 readme = "README.md"
-requires-python = ">=3.12, <4.0"
+requires-python = ">=3.12, <3.15"
 dependencies = [
     "ollama (>=0.6.0,<0.7.0)",
     "pandas (>=2.3.3,<3.0.0)",
@@ -22,7 +22,9 @@ dependencies = [
     "cryptography (>=46.0.3,<47.0.0)",
     "langchain-qdrant (>=1.1.0,<2.0.0)",
     "langchain-ollama (>=1.0.0,<2.0.0)",
-    "langchain-chroma (>=1.0.0,<2.0.0)"
+    "langchain-chroma (>=1.0.0,<2.0.0)",
+    "langchain-community (>=0.4.1,<0.5.0)",
+    "faiss-cpu (>=1.13.0,<2.0.0)"
 ]
 
 [tool.poetry]

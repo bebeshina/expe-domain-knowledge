@@ -4,7 +4,7 @@ basic_template = """<instructon>A partir du texte où tous les mots sont sémant
                 <context>{texte}</context>
                 <format>'mot_1, mot_2, poids dans l'intervalle [0;1]"""
 #
-basic_token_template = """<instructon>Attribue un poids d'association aux tokens fournis compte tenu du contexte fourni.</instruction>
+basic_token_template = """<instructon>Attribue un poids d'association aux associations entre les mots fournis compte tenu du contexte fourni.</instruction>
                         <instructon>Retourne uniquement les association entre les tokens fournis.</instruction>
                         <instructon>N'extraie pas de mots autres que les mots fournis du texte fourni.</instruction>
                         <instructon>node_1 == source, node_2 == cible</instruction>
@@ -94,37 +94,53 @@ rels_selection_template = """<instruction>Il est demandé de lister le type et l
 relation_check = """Est-ce que l'affirmation est vraie? Réponds 0 si elle est vraie et 1 si elle est fausse. 
                     Ne donne aucun commentaire."""
 
-isa_augmentation_template = """<instruction>Quel est le générique de {term} (automobile). 
+isa_augmentation_template = """<instruction>Quel est le générique de {term} (automobile)? 
                             Ne donne pas d'explication ni commentaire.</instruction>
-                            <examples>chien r_isa animal, table r_isa meuble</examples> 
-                            <format>{term} r_isa ta_réponse</format>"""
+                            Le poids de la relation doit être compris entre 0 et 100.
+                           """
+# <examples>chien r_isa animal, table r_isa meuble</examples>
+#                             <format>{term} r_isa ta_réponse</format>
 
-carac_augmentation_template = """<instruction>Quelles sont les caractéristiques typiques de {term} (automobile). 
+carac_augmentation_template = """<instruction>Quelles sont les caractéristiques typiques de {term} (en rapport avec l'automobile)?
+                            Une caractéristique est exprimée avec un adjectif ou un participe passé. 
+                            Le poids de la relation doit être compris entre 0 et 100.
                             Ne donne pas d'explication ni commentaire. </instruction>
-                            <examples>soupe r_carac liquide, train r_carac rapide, design r_carac personnalisable, 
-                            chaise r_carac blanche</examples> 
-                            <format>{term} r_carac ta_réponse</format>
                             """
+# <examples>soupe r_carac liquide, train r_carac rapide, design r_carac personnalisable,
+# chaise r_carac blanche</examples>
+# <format>{term} r_carac ta_réponse</format>
 
-has_part_augmentation_template = """<instruction>Quelles sont les parties de {term} (automobile). 
+has_part_augmentation_template = """<instruction>Quelles sont les parties qui constituent {term} (domaine automobile). 
+                            La partie d'un tout est plus petite que le tout.
+                            Le poids de la relation doit être compris entre 0 et 100.
                             Ne donne pas d'explication ni commentaire.</instruction> 
-                            <examples>ciel maison r_has_part fenêtre, garçon r_has_part bras, 
-                            document r_has_part page</examples> 
-                            <format>{term} r_has_part ta_réponse</format>"""
-
-object_mater_augmentation_template = """<instruction>Quelle est la matière de {term} (automobile). 
-                            Ne donne pas d'explication ni commentaire.</instruction>
-                            <examples>pain r_object_mater farine, clé r_object_mater métal, habillage r_object_mater cuir</examples>
-                            <format>{term} r_object_mater ta_réponse</format>
                             """
+# <examples>ciel maison r_has_part fenêtre, garçon r_has_part bras,
+#                             document r_has_part page</examples>
+#                             <format>{term} r_has_part ta_réponse</format>
 
-color_augmentation_template = """<instruction>Quelle est la couleur de {term} (automobile). 
+object_mater_augmentation_template = """<instruction>Quelle est la matière qui constitue {term} (domaine automobile). 
+                            Une matière ne peut pas être une couleur.
+                            Le poids de la relation doit être compris entre 0 et 100.
                             Ne donne pas d'explication ni commentaire.</instruction>
-                            <examples>ciel r_color gris, drap r_color blanc, table r_color noir </examples> 
-                            <format>{term} r_color ta_réponse</format>
+                           
                             """
+#  <examples>pain r_object_mater farine, clé r_object_mater métal, habillage r_object_mater cuir</examples>
+#                             <format>{term} r_object_mater ta_réponse</format>
 
-lieu_augmentation_template = """<instruction>Quel est le lieu typique de {term} (en rapport avec l'automobile). 
+color_augmentation_template = """<instruction>Quelle peut être la couleur typique de {term} (domaine automobile). 
+                            Une couleur ne peut pas être une matière. Une couleur doit être le nom d'une couleur.
+                            Le poids de la relation doit être compris entre 0 et 100.
                             Ne donne pas d'explication ni commentaire.</instruction>
-                            <examples>"lit r_lieu chambre, bâteau r_lieu mer, voiture r_lieu route</examples>
-                            <format>{term} r_lieu ta_réponse</format>"""
+                           
+                            """
+#  <examples>ciel r_color gris, drap r_color blanc, table r_color noir </examples>
+#                             <format>{term} r_color ta_réponse</format>
+
+lieu_augmentation_template = """<instruction>Quel est le lieu typique où peut se trouver {term} (en rapport avec l'automobile).
+                            Un lieu est un endroit.  
+                            Le poids de la relation doit être compris entre 0 et 100.
+                            Ne donne pas d'explication ni commentaire.</instruction>
+                            """
+# <examples>"lit r_lieu chambre, bâteau r_lieu mer, voiture r_lieu route</examples>
+#                             <format>{term} r_lieu ta_réponse</format>
