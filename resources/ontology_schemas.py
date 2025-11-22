@@ -16,4 +16,16 @@ class BlankNode(BaseModel):
     intersection: bool
     conjunction : bool
 
+class Translation(BaseModel):
+    content: str
+    translation: str
+    def __init__(self, content=None, translation=None) -> None:
+        super(Translation, self).__init__(content=content, translation=translation)
 
+
+class SimpleTranslation(BaseModel):
+    translation: str
+
+
+class SimpleSumup(BaseModel):
+    sumup: str

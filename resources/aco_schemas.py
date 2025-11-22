@@ -32,6 +32,16 @@ class Relation(BaseModel):
     poids: float
     # jdm_id: int = 6
 
+class Target(BaseModel):
+    """
+    Il est demandé d'énumérer les GENERIQUES/hyperonymes du terme.
+    """
+    target: str
+    poids: int
+    # jdm_id: int = 6
+
+class Targets(BaseModel):
+    targets: List[Target]
 
 class Relations(BaseModel):
     relations: List[Relation]
